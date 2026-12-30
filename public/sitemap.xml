@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tibatibangoding.github.io/notch/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tibatibangoding.github.io/notch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/"/>
+  </url>
+  <url>
+    <loc>https://tibatibangoding.github.io/notch/en/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tibatibangoding.github.io/notch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/"/>
+  </url>
+</urlset>

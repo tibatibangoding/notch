@@ -1,0 +1,23 @@
+---
+import type { Locale } from "@/data/i18n";
+import { copy } from "@/data/i18n";
+import Layout from "@/layouts/Layout.astro";
+import NotchHero from "./NotchHero.astro";
+import FeaturesSection from "./FeaturesSection.astro";
+import EcosystemSection from "./EcosystemSection.astro";
+import InstallSection from "./InstallSection.astro";
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+---
+
+<Layout
+  locale={locale}
+  title={t.title}
+  description={t.description}
+  canonicalPath={locale === "id" ? "" : "en/"}
+  ><NotchHero locale={locale} /><FeaturesSection
+    locale={locale}
+  /><EcosystemSection locale={locale} /><InstallSection
+    locale={locale}
+  /></Layout
+>

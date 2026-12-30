@@ -1,0 +1,29 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { withBase } from "@/lib/paths";
+---
+
+<Layout
+  locale="id"
+  title="404 · Tiba Tiba Notch"
+  description="Halaman tidak ditemukan / Page not found"
+  canonicalPath="404"
+  ><section class="not-found wrap">
+    <svg width="140" height="90" viewBox="0 0 140 90" aria-hidden="true"
+      ><path
+        d="M15 12h110q8 0 8 12H110q-10 0-12 12l-5 31q-2 10-12 10H59q-10 0-12-10l-5-31q-2-12-12-12H7q0-12 8-12Z"
+        fill="#15171d"
+        stroke="#525b69"></path><g fill="none" stroke="#fff" stroke-width="2"
+        ><path d="M57 46c-4-4-7 3-3 5 6 3 9-6 4-10-7-5-12 5-6 11"></path><path
+          d="M83 46c-4-4-7 3-3 5 6 3 9-6 4-10-7-5-12 5-6 11"></path><path
+          d="M64 64q6-5 12 0"></path></g
+      ></svg
+    ><h1>404</h1><p>Halaman tidak ditemukan.<br />Page not found.</p><div
+      class="hero-actions"
+    >
+      <a class="button primary" href={withBase("")}>Ke beranda</a><a
+        class="button secondary"
+        href={withBase("en/")}>Go home</a>
+    </div>
+  </section></Layout
+>

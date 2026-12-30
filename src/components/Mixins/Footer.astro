@@ -1,0 +1,46 @@
+---
+import type { Locale } from "@/data/i18n";
+import { copy } from "@/data/i18n";
+import { siteMetadata } from "@/data/siteMetadata";
+import { withBase } from "@/lib/paths";
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+---
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <a class="brand" href={withBase(locale === "id" ? "" : "en/")}
+        ><img
+          src={withBase("assets/app-icon.png")}
+          alt=""
+          width="28"
+          height="28"
+        />Tiba Tiba Notch</a
+      ><p>{t.footer} {siteMetadata.organization}</p>
+    </div><nav aria-label="GitHub">
+      <a
+        href={siteMetadata.repos.desktop}
+        target="_blank"
+        rel="noopener noreferrer">Desktop</a
+      ><a
+        href={siteMetadata.repos.firefoxExtension}
+        target="_blank"
+        rel="noopener noreferrer">Firefox / Zen</a
+      ><a
+        href={siteMetadata.repos.chromeExtension}
+        target="_blank"
+        rel="noopener noreferrer">Chrome</a
+      ><a
+        href={siteMetadata.repos.web}
+        target="_blank"
+        rel="noopener noreferrer">Website</a>
+    </nav><div class="languages" aria-label={t.language}>
+      <a href={withBase("")} aria-current={locale === "id" ? "page" : undefined}
+        >ID</a
+      ><a
+        href={withBase("en/")}
+        aria-current={locale === "en" ? "page" : undefined}>EN</a>
+    </div>
+  </div>
+</footer>

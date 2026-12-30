@@ -1,0 +1,51 @@
+---
+import type { Locale } from "@/data/i18n";
+import { copy } from "@/data/i18n";
+import { withBase } from "@/lib/paths";
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+const logos = [
+  ["claude", "codex", "antigravity", "opencode", "hermes"],
+  ["apple-music", "spotify", "youtube-music"],
+  ["discord"],
+  [],
+];
+---
+
+<section class="section wrap" id={t.anchors[0]}>
+  <h2>{t.featuresTitle}</h2><div class="feature-list">
+    {
+      t.features.map((feature, i) => (
+        <article class="feature-row">
+          <>
+            <div>
+              <>
+                <h3>{feature.title}</h3>
+                <div class="logo-strip">
+                  {logos[i].map((logo) => (
+                    <img
+                      src={withBase(`assets/logos/${logo}.svg`)}
+                      alt={logo}
+                      loading="lazy"
+                    />
+                  ))}
+                  {i === 3 && <img src={withBase("favicon.svg")} alt="Tiba" />}
+                </div>
+              </>
+            </div>
+            <div>
+              <>
+                <p>{feature.text}</p>
+                <ul>
+                  {feature.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              </>
+            </div>
+          </>
+        </article>
+      ))
+    }
+  </div>
+</section>
