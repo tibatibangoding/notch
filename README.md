@@ -1,11 +1,14 @@
-# Tiba Tiba Notch — Landing Page
+# Tiba Tiba Notch website
 
-Official web landing page repository for **Tiba Tiba Notch** (`https://github.com/tibatibangoding/notch.git`).
+The bilingual website for [Tiba Tiba Notch](https://github.com/tibatibangoding/notch).
 
-> This repository is initialized as a clean workspace ready to be scaffolded (e.g., Astro, Vite, or Next.js).
+```sh
+bun install
+bun run dev
+bun run check
+bun run build
+```
 
-## Related Repositories
+The default route `/` is Indonesian; `/en/` is English. Production uses the `/notch` base path.
 
-- **Desktop App (macOS 12+ Universal):** [`tibatibangoding/notch-desktop`](https://github.com/tibatibangoding/notch-desktop)
-- **Browser Extension — Zen / Firefox (MV2):** [`tibatibangoding/notch-extension-firefox`](https://github.com/tibatibangoding/notch-extension-firefox)
-- **Browser Extension — Chrome / Chromium (MV3):** [`tibatibangoding/notch-extension-chrome`](https://github.com/tibatibangoding/notch-extension-chrome)
+To deploy, set **Repository Settings → Pages → Source** to **GitHub Actions**. Pushes to `main` build and deploy the site; pull requests run checks and build only.
