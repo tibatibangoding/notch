@@ -1,0 +1,5 @@
+---
+import { withBase } from "@/lib/paths";
+const target = withBase("download/");
+---
+<!doctype html><html lang="id"><head><meta charset="utf-8" /><meta name="robots" content="noindex" /><meta http-equiv="refresh" content={`0; url=${target}`} /><link rel="canonical" href={new URL(target, Astro.url).href} /><title>Redirect</title></head><body><a href={target}>Continue</a></body></html>

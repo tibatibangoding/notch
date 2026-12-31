@@ -1,0 +1,94 @@
+---
+import type { Locale } from "@/data/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { siteMetadata } from "@/data/siteMetadata";
+import { withBase } from "@/lib/paths";
+const { locale } = Astro.props as { locale: Locale };
+const id = locale === "id";
+const title = id ? "Unduh Tiba Tiba Notch" : "Download Tiba Tiba Notch";
+const description = id ? "Bawa Tibi dan semua yang kamu butuhkan lebih dekat." : "Bring Tibi and everything you need closer.";
+---
+<Layout locale={locale} title={title} description={description} canonicalPath={id ? "download/" : "en/download/"}>
+  <section class="wrap resource-page">
+    <header class="resource-heading"><h1>{title}</h1><p>{description}</p></header>
+    <div class="platform-grid" data-download-page data-api-url={siteMetadata.repos.releasesApi}>
+      <article class="platform-card platform-current">
+        <span class="platform-symbol" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.88-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z"></path></svg></span>
+        <h2>macOS</h2>
+        <p>{id ? "Untuk macOS Monterey 12 atau lebih baru, dengan Apple Silicon atau Intel." : "For macOS Monterey 12 or later, with Apple Silicon or Intel."}</p>
+        <div class="platform-downloads">
+          {[
+            { target: "mac-arm64", label: "Apple Silicon" },
+            { target: "mac-intel", label: "Intel" },
+          ].map((option) => (
+            <div>
+              <button class="button platform-download" type="button" disabled data-unavailable-target={option.target}>{option.label}</button>
+              <a class="button primary platform-download" href={siteMetadata.repos.releases} target="_blank" rel="noopener noreferrer" data-download-target={option.target} hidden>{option.label}</a>
+            </div>
+          ))}
+        </div>
+        <p class="platform-status" data-platform-status aria-live="polite"></p>
+        <noscript><a href={siteMetadata.repos.releases} target="_blank" rel="noopener noreferrer">{id ? "Lihat halaman rilis" : "View releases"}</a></noscript>
+      </article>
+      <article class="platform-card platform-planned">
+        <span class="platform-symbol" aria-hidden="true"><img src={withBase("assets/logos/windows.svg")} width="32" height="32" alt="" /></span>
+        <h2>Windows</h2>
+        <p data-windows-status>{id ? "Sedang direncanakan." : "Planned for the future."}</p>
+        <div class="platform-downloads">
+          <button class="button platform-download" type="button" disabled data-unavailable-target="exe">.exe</button>
+          <a class="button primary platform-download" href={siteMetadata.repos.releases} target="_blank" rel="noopener noreferrer" data-download-target="exe" hidden>.exe</a>
+        </div>
+      </article>
+      <article class="platform-card platform-planned">
+        <span class="platform-symbol" aria-hidden="true"><img src={withBase("assets/logos/linux-tux.png")} width="32" height="32" alt="" title="Tux: Larry Ewing (lewing@isc.tamu.edu) &amp; The GIMP" /></span>
+        <h2>Linux</h2>
+        <p data-linux-status>{id ? "Sedang direncanakan." : "Planned for the future."}</p>
+        <div class="platform-downloads">
+          {[{ target: "deb", label: ".deb" }, { target: "appimage", label: ".AppImage" }, { target: "rpm", label: ".rpm" }].map((option) => (
+            <div>
+              <button class="button platform-download" type="button" disabled data-unavailable-target={option.target}>{option.label}</button>
+              <a class="button primary platform-download" href={siteMetadata.repos.releases} target="_blank" rel="noopener noreferrer" data-download-target={option.target} hidden>{option.label}</a>
+            </div>
+          ))}
+        </div>
+      </article>
+    </div>
+  </section>
+</Layout>
+<script>
+  import { findReleaseAsset, type DownloadTarget, type ReleaseAsset } from "@/lib/releaseAssets";
+
+  const page = document.querySelector<HTMLElement>("[data-download-page]");
+  if (page?.dataset.apiUrl) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    fetch(page.dataset.apiUrl, { signal: controller.signal })
+      .then((response) => response.ok ? response.json() : null)
+      .then((release: { tag_name?: string; assets?: ReleaseAsset[] } | null) => {
+        if (!Array.isArray(release?.assets)) return;
+        let hasMacDownload = false;
+        let hasLinuxDownload = false;
+        let hasWindowsDownload = false;
+        page.querySelectorAll<HTMLAnchorElement>("[data-download-target]").forEach((link) => {
+          const target = link.dataset.downloadTarget as DownloadTarget;
+          const asset = findReleaseAsset(release.assets ?? [], target);
+          if (!asset) return;
+          link.href = asset.browser_download_url;
+          link.hidden = false;
+          const unavailable = page.querySelector<HTMLButtonElement>(`[data-unavailable-target="${target}"]`);
+          if (unavailable) unavailable.hidden = true;
+          if (target.startsWith("mac-")) hasMacDownload = true;
+          else if (target === "exe") hasWindowsDownload = true;
+          else hasLinuxDownload = true;
+        });
+        const status = page.querySelector<HTMLElement>("[data-platform-status]");
+        if (status && hasMacDownload) status.textContent = release.tag_name ?? "";
+        const windowsStatus = page.querySelector<HTMLElement>("[data-windows-status]");
+        if (windowsStatus && hasWindowsDownload) windowsStatus.textContent = release.tag_name ?? "";
+        const linuxStatus = page.querySelector<HTMLElement>("[data-linux-status]");
+        if (linuxStatus && hasLinuxDownload) linuxStatus.textContent = release.tag_name ?? "";
+      })
+      .catch(() => undefined)
+      .finally(() => clearTimeout(timer));
+  }
+</script>
