@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "bun run generate:seo && astro dev",
     "build": "bun run generate:seo && astro build",
-    "preview": "astro preview",
+    "preview": "bun scripts/preview.ts",
     "check": "astro check",
     "astro": "astro",
     "format": "prettier --write .",
