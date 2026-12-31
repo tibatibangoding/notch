@@ -3,21 +3,32 @@ import type { Locale } from "@/data/i18n";
 import { copy } from "@/data/i18n";
 import Layout from "@/layouts/Layout.astro";
 import NotchHero from "./NotchHero.astro";
+import ValueSection from "./ValueSection.astro";
 import FeaturesSection from "./FeaturesSection.astro";
+import MascotStudio from "./MascotStudio.astro";
 import EcosystemSection from "./EcosystemSection.astro";
 import InstallSection from "./InstallSection.astro";
+
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
+const canonicalPath = locale === "id" ? "" : "en/";
 ---
 
 <Layout
   locale={locale}
   title={t.title}
   description={t.description}
-  canonicalPath={locale === "id" ? "" : "en/"}
-  ><NotchHero locale={locale} /><FeaturesSection
-    locale={locale}
-  /><EcosystemSection locale={locale} /><InstallSection
-    locale={locale}
-  /></Layout
+  canonicalPath={canonicalPath}
 >
+  <NotchHero locale={locale} />
+  <ValueSection locale={locale} />
+  <FeaturesSection locale={locale} />
+  <MascotStudio locale={locale} />
+  <EcosystemSection locale={locale} />
+  <InstallSection locale={locale} />
+</Layout>
+
+<script>
+  import { initLanding } from "@/scripts/landingController";
+  initLanding();
+</script>

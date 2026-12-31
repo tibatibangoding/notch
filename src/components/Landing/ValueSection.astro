@@ -1,0 +1,56 @@
+---
+import type { Locale } from "@/data/i18n";
+import { copy } from "@/data/i18n";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+---
+
+<section class="section wrap compare-section">
+  <div class="section-heading">
+    <h2>{t.compareTitle}</h2>
+  </div>
+  <div class="compare-ledger">
+    <div class="compare-head" aria-hidden="true">
+      <span class="col-before">{t.beforeLabel}</span>
+      <span class="col-after">{t.afterLabel}</span>
+    </div>
+    {
+      t.compareRows.map((row) => (
+        <div class="compare-row">
+          <div class="compare-cell before">
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M5 5l10 10M15 5L5 15" />
+            </svg>
+            <p>{row.before}</p>
+          </div>
+          <div class="compare-cell after">
+            <svg
+              viewBox="0 0 20 20"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10.5l4 4 8-9" />
+            </svg>
+            <p>{row.after}</p>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,145 @@
+---
+import type { Locale } from "@/data/i18n";
+import { copy } from "@/data/i18n";
+import { MASCOT_PRESETS, MEDIA_ACCENT_SOURCES } from "@/data/mascotPresets";
+import TibaCanvas from "./TibaCanvas.astro";
+
+const { locale } = Astro.props as { locale: Locale };
+const t = copy[locale];
+---
+
+<section class="section studio-section" id={t.anchors[1]}>
+  <div class="wrap">
+    <div class="section-heading">
+      <h2>{t.studioTitle}</h2>
+      <p class="section-lead">{t.studioLead}</p>
+    </div>
+
+    <div class="studio-layout" data-mascot-studio>
+      <!-- Large Interactive OLED Stage -->
+      <div class="studio-canvas-card">
+        <div class="studio-ambient-glow" data-studio-glow aria-hidden="true">
+        </div>
+        <div class="studio-canvas-stage">
+          <TibaCanvas
+            role="studio"
+            mood="calm"
+            label={locale === "id" ? "Maskot Tibi interaktif" : "Interactive Tibi mascot"}
+            class="studio-tiba-canvas"
+          />
+        </div>
+
+      </div>
+
+      <!-- Studio Controls (Synced across whole page!) -->
+      <div class="studio-controls">
+        <div class="control-block">
+          <span class="control-title">{t.studioMoodLabel}</span>
+          <div class="mood-btn-grid">
+            <button
+              type="button"
+              class="studio-btn"
+              data-studio-mood="calm"
+              aria-pressed="true"
+            >
+              {t.studioBtnCalm}
+            </button>
+            <button
+              type="button"
+              class="studio-btn"
+              data-studio-mood="agentPending"
+              aria-pressed="false"
+            >
+              {t.studioBtnPending}
+            </button>
+            <button
+              type="button"
+              class="studio-btn"
+              data-studio-mood="question"
+              aria-pressed="false"
+            >
+              {t.studioBtnQuestion}
+            </button>
+            <button
+              type="button"
+              class="studio-btn"
+              data-studio-mood="dancing"
+              aria-pressed="false"
+            >
+              {t.studioBtnDance}
+            </button>
+            <button
+              type="button"
+              class="studio-btn action"
+              data-studio-action="wink"
+            >
+              {t.studioBtnWink}
+            </button>
+            <button
+              type="button"
+              class="studio-btn action"
+              data-studio-action="dizzy"
+            >
+              {t.studioBtnDizzy}
+            </button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-title">{t.studioPresetLabel}</span>
+          <div
+            class="preset-grid"
+            role="group"
+            aria-label={t.studioPresetLabel}
+          >
+            {
+              MASCOT_PRESETS.map((preset, i) => (
+                <button
+                  type="button"
+                  class="preset-chip"
+                  data-preset-id={preset.id}
+                  aria-pressed={i === 0 ? "true" : "false"}
+                >
+                  <span
+                    class="preset-thumb"
+                    style={`background:linear-gradient(180deg, ${preset.appearance.bodyTopHex}, ${preset.appearance.bodyBottomHex});border-color:${preset.appearance.rimHex}`}
+                    aria-hidden="true"
+                  >
+                    <i style={`background:${preset.appearance.leftEyeHex}`} />
+                    <i style={`background:${preset.appearance.rightEyeHex}`} />
+                  </span>
+                  <span class="preset-name">{preset.displayName}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="control-block">
+          <label class="toggle-row">
+            <input type="checkbox" checked data-studio-media-toggle />
+            <span>{t.studioMediaToggle}</span>
+          </label>
+          <div
+            class="studio-accent-row"
+            role="group"
+            aria-label="Test media accents"
+          >
+            {
+              MEDIA_ACCENT_SOURCES.map((source) => (
+                <button
+                  type="button"
+                  class="mini-accent-btn"
+                  data-studio-accent={source.hex}
+                >
+                  <span class="accent-dot" style={`background:${source.hex}`} />
+                  <span>{source.label}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

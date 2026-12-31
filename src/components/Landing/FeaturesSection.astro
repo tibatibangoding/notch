@@ -1,51 +1,156 @@
 ---
 import type { Locale } from "@/data/i18n";
 import { copy } from "@/data/i18n";
+import { MEDIA_ACCENT_SOURCES } from "@/data/mascotPresets";
 import { withBase } from "@/lib/paths";
+import TibaCanvas from "./TibaCanvas.astro";
+import CommunityPreview from "./CommunityPreview.astro";
+
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
-const logos = [
-  ["claude", "codex", "antigravity", "opencode", "hermes"],
-  ["apple-music", "spotify", "youtube-music"],
-  ["discord"],
-  [],
+const agentLogos = [
+  { id: "claude", name: "Claude Code" },
+  { id: "codex", name: "Codex" },
+  { id: "antigravity", name: "Antigravity" },
+  { id: "opencode", name: "OpenCode" },
+  { id: "hermes", name: "Hermes" },
 ];
 ---
 
 <section class="section wrap" id={t.anchors[0]}>
-  <h2>{t.featuresTitle}</h2><div class="feature-list">
-    {
-      t.features.map((feature, i) => (
-        <article class="feature-row">
-          <>
-            <div>
-              <>
-                <h3>{feature.title}</h3>
-                <div class="logo-strip">
-                  {logos[i].map((logo) => (
-                    <img
-                      src={withBase(`assets/logos/${logo}.svg`)}
-                      alt={logo}
-                      loading="lazy"
-                    />
-                  ))}
-                  {i === 3 && <img src={withBase("favicon.svg")} alt="Tiba" />}
-                </div>
-              </>
-            </div>
-            <div>
-              <>
-                <p>{feature.text}</p>
-                <ul>
-                  {feature.bullets.map((b) => (
-                    <li>{b}</li>
-                  ))}
-                </ul>
-              </>
-            </div>
-          </>
-        </article>
-      ))
-    }
+  <div class="section-heading">
+    <h2>{t.featuresTitle}</h2>
+    <p class="section-lead">{t.featuresLead}</p>
   </div>
+
+  <!-- Feature 1: AI Agents Hub -->
+  <article class="showcase-row">
+    <div class="showcase-copy">
+      <h3>{t.agentTitle}</h3>
+      <p>{t.agentText}</p>
+      <ul class="check-list">
+        {t.agentBullets.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="provider-strip" aria-label="Supported AI agents">
+        {
+          agentLogos.map((logo) => (
+            <span class="provider-pill">
+              <img
+                src={withBase(`assets/logos/${logo.id}.svg`)}
+                width="16"
+                height="16"
+                alt=""
+                loading="lazy"
+              />
+              <span>{logo.name}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="showcase-stage oled-frame">
+      <div class="agent-feature-preview">
+        <div class="agent-feature-menu" aria-hidden="true"><span class="active"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="m7 9 3 3-3 3m5 0h4"></path></svg> Agents</span><span>♫ &nbsp;Media</span><span>Discord</span></div>
+        <div class="agent-feature-content">
+          <div class="agent-feature-mascot">
+            <TibaCanvas role="feature-agent" mood="agentPending" label={locale === "id" ? "Tibi menunggu izin" : "Tibi awaiting permission"} interactive={false} />
+          </div>
+          <div class="agent-feature-panel">
+            <div class="agent-feature-providers" aria-label={locale === "id" ? "Contoh penyedia AI" : "Example AI providers"}>
+              {agentLogos.map((logo, index) => <span class:list={["agent-feature-pill", { active: index === 0 }]}><img src={withBase(`assets/logos/${logo.id}.svg`)} width="14" height="14" alt="" />{index === 0 ? "Claude" : logo.name}</span>)}
+            </div>
+            <div class="hero-limits">
+              <div><span>{locale === "id" ? "5 jam" : "5 hours"}</span><strong>42%</strong><i><b style="width:42%"></b></i></div>
+              <div><span>{locale === "id" ? "Mingguan" : "Weekly"}</span><strong>71%</strong><i><b style="width:71%"></b></i></div>
+            </div>
+            <div class="hero-request" data-state="permission">
+              <div class="hero-request-header"><strong>{locale === "id" ? "Izinkan perintah?" : "Allow command?"}</strong><span class="hero-request-meta">{locale === "id" ? "Baru saja" : "Just now"}</span></div>
+              <span class="hero-request-command">npm run build</span>
+              <div class="agent-feature-actions" aria-hidden="true"><span>{locale === "id" ? "Jawab di terminal" : "Answer in terminal"}</span><span>{locale === "id" ? "Tolak" : "Deny"}</span><span>{locale === "id" ? "Selalu izinkan" : "Always allow"}</span><span>{locale === "id" ? "Izinkan" : "Allow"}</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Feature 2: Media Controller & Browser Bridge -->
+  <article class="showcase-row reversed">
+    <div class="showcase-copy">
+      <h3>{t.mediaTitle}</h3>
+      <p>{t.mediaText}</p>
+      <ul class="check-list">
+        {t.mediaBullets.map((item) => <li>{item}</li>)}
+      </ul>
+      <div class="provider-strip" aria-label="Supported media providers">
+        {
+          MEDIA_ACCENT_SOURCES.map((source) => (
+            <span class="provider-pill">
+              <img
+                src={withBase(`assets/logos/${source.logo}.svg`)}
+                width="16"
+                height="16"
+                alt=""
+                loading="lazy"
+              />
+              <span>{source.label}</span>
+            </span>
+          ))
+        }
+      </div>
+    </div>
+
+    <div
+      class="showcase-stage oled-frame media-showcase-frame"
+      data-feature-media
+    >
+      <div class="media-showcase-body">
+        <div class="media-dance-stage">
+          <TibaCanvas
+            role="feature-media"
+            mood="dancing"
+            accent="#1DB954"
+            label="Dancing Tibi mascot"
+            class="media-feature-canvas"
+          />
+        </div>
+        <div
+          class="media-accent-selector"
+          role="group"
+          aria-label="Select music accent"
+        >
+          {
+            MEDIA_ACCENT_SOURCES.map((source, idx) => (
+              <button
+                type="button"
+                class="accent-pill"
+                data-feature-media-accent={source.hex}
+                aria-pressed={idx === 1 ? "true" : "false"}
+              >
+                <span class="accent-dot" style={`background:${source.hex}`} />
+                <span>{source.label}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Feature 3: Mini Discord OLED & Desktop Voice RPC -->
+  <article class="showcase-row">
+    <div class="showcase-copy">
+      <h3>{t.discordTitle}</h3>
+      <p>{t.discordText}</p>
+      <ul class="check-list">
+        {t.discordBullets.map((item) => <li>{item}</li>)}
+      </ul>
+
+    </div>
+
+    <div class="showcase-stage oled-frame">
+      <CommunityPreview locale={locale} />
+    </div>
+  </article>
 </section>

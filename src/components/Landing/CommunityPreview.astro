@@ -1,0 +1,25 @@
+---
+import type { Locale } from "@/data/i18n";
+const { locale, hero = false } = Astro.props as { locale: Locale; hero?: boolean };
+---
+<div class="hero-community" data-community-preview data-hero-menu-panel={hero ? "discord" : undefined} hidden={hero}>
+                <aside class="hero-community-channels" aria-label={locale === "id" ? "Kanal komunitas" : "Community channels"}>
+                  <strong>Tiba Community</strong>
+                  <span class="hero-community-label">{locale === "id" ? "KANAL" : "CHANNELS"}</span>
+                  <button type="button" data-community-channel="general" aria-pressed="true"># general</button>
+                  <button type="button" data-community-channel="ideas" aria-pressed="false"># ideas</button>
+                  <div class="hero-community-voice"><span class="hero-community-online"></span> {locale === "id" ? "Ruang suara" : "Voice room"}</div>
+                  <button type="button" class="hero-community-mute" data-community-mute aria-pressed="false" data-muted-label={locale === "id" ? "Aktifkan mikrofon" : "Unmute microphone"} data-unmuted-label={locale === "id" ? "Bisukan mikrofon" : "Mute microphone"}>{locale === "id" ? "Bisukan mikrofon" : "Mute microphone"}</button>
+                </aside>
+                <div class="hero-community-chat">
+                  <div class="hero-community-header"><strong data-community-title># general</strong><span>{locale === "id" ? "Ilustrasi" : "Preview"}</span></div>
+                  <div class="hero-community-messages" data-community-panel="general">
+                    <p><strong>Rani</strong><span>{locale === "id" ? "Halo semuanya! Ada yang lagi bikin apa hari ini?" : "Hi everyone! What are you working on today?"}</span></p>
+                    <p><strong>Dimas</strong><span>{locale === "id" ? "Lagi mencoba fitur baru Tibi ✨" : "Trying out Tibi’s new features ✨"}</span></p>
+                  </div>
+                  <div class="hero-community-messages" data-community-panel="ideas" hidden>
+                    <p><strong>Nara</strong><span>{locale === "id" ? "Bagikan ide untuk Tibi di sini!" : "Share your ideas for Tibi here!"}</span></p>
+                  </div>
+                  <div class="hero-community-compose">{locale === "id" ? "Percakapan komunitas" : "Community conversation"}</div>
+                </div>
+              </div>

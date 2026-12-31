@@ -2,40 +2,33 @@
 import type { Locale } from "@/data/i18n";
 import { copy } from "@/data/i18n";
 import { siteMetadata } from "@/data/siteMetadata";
+import { withBase } from "@/lib/paths";
+
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
 ---
 
-<section class="section ecosystem" id={t.anchors[1]}>
-  <div class="wrap">
-    <h2>{t.ecosystemTitle}</h2><div class="repo-list">
-      <a
-        href={siteMetadata.repos.desktop}
-        target="_blank"
-        rel="noopener noreferrer"
-        ><div>
-          <strong>notch-desktop</strong><p>
-            macOS 12.0+ · Universal arm64 + x86_64
-          </p><p>Windows & Linux · {t.planned}</p>
-        </div><span>{t.active} ↗</span></a
-      ><a
-        href={siteMetadata.repos.firefoxExtension}
-        target="_blank"
-        rel="noopener noreferrer"
-        ><div>
-          <strong>notch-extension-firefox</strong><p>
-            Zen / Firefox · Manifest V2 · {t.privacy}
-          </p>
-        </div><span>↗</span></a
-      ><a
-        href={siteMetadata.repos.chromeExtension}
-        target="_blank"
-        rel="noopener noreferrer"
-        ><div>
-          <strong>notch-extension-chrome</strong><p>
-            Chrome / Chromium · Manifest V3 · {t.privacy}
-          </p>
-        </div><span>↗</span></a>
-    </div>
+<section class="section wrap" id={t.anchors[2]}>
+  <div class="section-heading">
+    <h2>{t.ecosystemTitle}</h2>
+    <p class="section-lead">{t.ecosystemLead}</p>
+  </div>
+  <div class="extension-grid">
+    <a class="extension-card" href={siteMetadata.repos.firefoxExtension} target="_blank" rel="noopener noreferrer">
+      <img src={withBase("assets/logos/firefox.png")} width="48" height="48" alt="" loading="lazy" />
+      <div>
+        <h3>Mozilla Firefox &amp; Zen</h3>
+        <p>{t.repoFirefoxDesc}</p>
+        <span>{t.extensionLink} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+      </div>
+    </a>
+    <a class="extension-card" href={siteMetadata.repos.chromeExtension} target="_blank" rel="noopener noreferrer">
+      <img src={withBase("assets/logos/chrome.svg")} width="48" height="48" alt="" loading="lazy" />
+      <div>
+        <h3>Google Chrome <span class="extension-badge">Experimental</span></h3>
+        <p>{t.repoChromeDesc}</p>
+        <span>{t.extensionLink} <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+      </div>
+    </a>
   </div>
 </section>

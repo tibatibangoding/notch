@@ -1,303 +1,313 @@
 ---
 import type { Locale } from "@/data/i18n";
 import { copy } from "@/data/i18n";
-import { siteMetadata } from "@/data/siteMetadata";
+import { withBase } from "@/lib/paths";
+import TibaCanvas from "./TibaCanvas.astro";
+import CommunityPreview from "./CommunityPreview.astro";
+
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
-const path =
-  "M 34.2 6 L 205.8 6 C 222.3 6 230 17.96 230 34.52 Q 230 37.28 226.7 37.28 L 192.6 37.28 C 181.6 37.28 177.75 45.56 176.1 58.44 L 171.7 74.08 C 170.6 94.32 166.2 98 157.4 98 L 82.6 98 C 73.8 98 69.4 94.32 68.3 74.08 L 63.9 58.44 C 62.25 45.56 58.4 37.28 47.4 37.28 L 13.3 37.28 Q 10 37.28 10 34.52 C 10 17.96 17.7 6 34.2 6 Z";
-const presets = [
-  ["Tiba Classic", "#15171d", "#0a84ff"],
-  ["Cyber Neon", "#24203e", "#c084fc"],
-  ["Emerald Mint", "#14352f", "#72e6bf"],
-  ["Sakura Night", "#392432", "#ff9bc1"],
-  ["Solar Amber", "#382b18", "#ffb81c"],
+const providers = [
+  { name: "Claude", icon: "claude", color: "#D97757", limit: "42%", weekly: "71%" },
+  { name: "Codex", icon: "codex", color: "#7A9DFF", limit: "28%", weekly: "53%" },
+  { name: "Antigravity", icon: "antigravity", color: "#3186FF", limit: "35%", weekly: "62%" },
+  { name: "OpenCode", icon: "opencode", color: "#aaa8a8", limit: "19%", weekly: "44%" },
+  { name: "Hermes", icon: "hermes", color: "#d5dce5", limit: "24%", weekly: "48%" },
 ];
+const mascotAnchor = `#${t.anchors[1]}`;
 ---
 
 <section class="hero wrap">
-  <div class="stage">
-    <div class="menu-bar">
-      <span class="window-dots"><i></i><i></i><i></i></span><span
-        >tiba tiba notch</span
-      ><span class="menu-time">9:41</span>
-    </div><div class="stage-screen">
-      <div
-        class="notch-demo"
-        data-ready={t.ready}
-        data-wink={t.wink}
-        data-dizzy={t.dizzy}
-        data-play={t.play}
-        data-pause={t.pause}
+  <div class="hero-copy">
+    <h1>{t.heroHeadline}</h1>
+    <p class="hero-lead">{t.heroLead}</p>
+    <div class="hero-actions">
+      <a
+        class="button primary"
+        href={withBase(locale === "en" ? "en/download/" : "download/")}
       >
-        <div class="demo-tabs" role="tablist" aria-label="Notch demo">
-          {
-            t.tabs.map((tab, i) => (
-              <button
-                type="button"
-                role="tab"
-                id={`tab-${i}`}
-                aria-controls={`panel-${i}`}
-                aria-selected={i === 0 ? "true" : "false"}
-                tabindex={i === 0 ? 0 : -1}
-              >
-                {tab}
-              </button>
-            ))
-          }
-        </div>
-        <div
-          class="demo-panel mascot-panel"
-          role="tabpanel"
-          id="panel-0"
-          aria-labelledby="tab-0"
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          <button class="mascot-button" type="button" aria-label={t.hint}
-            ><svg class="mascot" viewBox="0 0 240 104" aria-hidden="true"
-              ><path
-                class="mascot-body"
-                d={path}
-                stroke="var(--rim)"
-                stroke-width="1.5"></path><g class="eyes"
-                ><ellipse cx="100" cy="54" rx="4" ry="6" fill="var(--eye)"
-                ></ellipse><ellipse
-                  cx="140"
-                  cy="54"
-                  rx="4"
-                  ry="6"
-                  fill="var(--eye)"></ellipse></g
-              ><path
-                class="wink-eye"
-                d="M96 50l6 4-6 4"
-                fill="none"
-                stroke="white"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path><g
-                class="spiral-eyes"
-                fill="none"
-                stroke="white"
-                stroke-width="1.5"
-                ><path d="M100 54c-4-4-7 3-3 5 6 3 9-6 4-10-7-5-12 5-6 11"
-                ></path><path
-                  d="M140 54c-4-4-7 3-3 5 6 3 9-6 4-10-7-5-12 5-6 11"></path></g
-              ><path
-                class="smile"
-                d="M112 69 Q120 76 128 69"
-                fill="none"
-                stroke="white"
-                stroke-width="2.5"
-                stroke-linecap="round"></path><g
-                class="sparks"
-                stroke="#ffb81c"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                ><path d="M84 43l-4-3M87 38v-5M93 39l3-4"></path></g
-              ></svg
-            ></button
-          ><p class="demo-hint" aria-live="polite">{t.hint}</p><div
-            class="swatches"
-            aria-label="Tiba colors"
+          <path d="M12 3v12"></path>
+          <path d="m7 10 5 5 5-5"></path>
+          <path d="M5 20h14"></path>
+        </svg>
+        <span>{t.heroPrimary}</span>
+      </a>
+      <a class="button secondary" href={mascotAnchor}>
+        {t.heroSecondary}
+      </a>
+    </div>
+    <p class="hero-stream-note">{t.heroStreamNote}</p>
+  </div>
+
+  <!-- Authentic macOS Desktop Frame with Open Interactive OLED Notch -->
+  <div class="bezel-stage" data-notch-stage>
+    <div class="bezel-glow" aria-hidden="true" data-bezel-glow></div>
+    <div class="macos-display">
+      <div class="macos-wallpaper" aria-hidden="true">
+        <div class="wp-orb wp-orb-a"></div>
+        <div class="wp-orb wp-orb-b"></div>
+        <div class="wp-orb wp-orb-c"></div>
+        <div class="wp-horizon"></div>
+      </div>
+
+      <!-- Authentic macOS Menu Bar -->
+      <div class="macos-menubar">
+        <div class="menubar-left">
+          <svg
+            class="apple-glyph"
+            viewBox="0 0 24 24"
+            width="13"
+            height="13"
+            fill="currentColor"
+            aria-hidden="true"
           >
-            {
-              presets.map(([name, body, eye], i) => (
-                <button
-                  type="button"
-                  title={name}
-                  aria-label={name}
-                  aria-pressed={i === 0 ? "true" : "false"}
-                  data-body={body}
-                  data-eye={eye}
-                  style={`--swatch:${eye}`}
-                />
-              ))
-            }
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.68-.83 1.14-1.97 1.01-3.12-.98.04-2.17.65-2.87 1.48-.62.72-1.17 1.88-1.02 3.01 1.1.08 2.2-.55 2.88-1.37z"></path>
+          </svg>
+          <span class="menubar-app">Tiba Tiba Notch</span>
+          <span class="menubar-item">File</span>
+          <span class="menubar-item">Edit</span>
+        </div>
+
+        <div class="menubar-right">
+          <svg
+            viewBox="0 0 24 24"
+            width="13"
+            height="13"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <circle cx="12" cy="20" r="1" fill="currentColor"></circle>
+          </svg>
+          <svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <rect x="2" y="6" width="17" height="12" rx="3"></rect>
+            <rect
+              x="4.5"
+              y="8.5"
+              width="11"
+              height="7"
+              rx="1.2"
+              fill="currentColor"
+              stroke="none"></rect>
+            <path d="M21 10v4" stroke-linecap="round"></path>
+          </svg>
+          <span class="menubar-clock tabular-nums" data-live-clock>Wed 22:40</span>
+        </div>
+      </div>
+
+      <!-- Open Expanded OLED Notch Hanging Flush from Top Edge -->
+      <div class="notch-anchor">
+        <div class="notch-ear left" aria-hidden="true"></div>
+        <div class="notch-housing" data-notch-housing>
+          <div class="notch-top-camera" aria-hidden="true">
+            <span class="camera-lens"></span>
+          </div>
+
+          <nav class="hero-notch-menu" data-hero-notch-menu inert aria-label={locale === "id" ? "Menu notch" : "Notch menu"}>
+            <button type="button" data-hero-menu="agents" aria-pressed="true"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="m7 9 3 3-3 3m5 0h4"></path></svg> Agents</button>
+            <button type="button" data-hero-menu="media" aria-pressed="false"><span aria-hidden="true">♫</span> Media</button>
+            <button type="button" data-hero-menu="discord" aria-pressed="false"><span class="hero-discord-icon" aria-hidden="true" style={`mask-image: url("${withBase("assets/logos/discord.svg")}")`}></span> Discord</button>
+          </nav>
+          <div
+            class="notch-interactive notch-mascot-only"
+            data-notch-demo
+          >
+            <div class="hero-mascot-wrap">
+              <TibaCanvas
+                role="hero"
+                mood="calm"
+                label={t.notchIdleLabel}
+                class="hero-tiba-canvas"
+              />
+              <span class="welcome-bubble" data-welcome-bubble aria-hidden="true">
+                {locale === "id" ? "Halo!" : "Hi!"}
+              </span>
+            </div>
+            <div class="hero-agent-demo" data-hero-agent-demo inert>
+              <div data-hero-menu-panel="agents">
+              <div class="hero-provider-list" role="group" aria-label={locale === "id" ? "Pilih provider" : "Select provider"}>
+                {providers.map((provider, index) => (
+                  <button type="button" data-hero-provider={index} aria-pressed={index === 0 ? "true" : "false"} style={`--provider-color: ${provider.color}`}><img src={withBase(`assets/logos/${provider.icon}.svg`)} alt="" />{provider.name}</button>
+                ))}
+              </div>
+              {providers.map((provider, index) => (
+                <div class="hero-provider-panel" data-hero-provider-panel={index} hidden={index !== 0}>
+                  <div class="hero-limits">
+                    <div><span>{locale === "id" ? "5 jam" : "5 hours"}</span><strong>{provider.limit}</strong><i><b style={`width:${provider.limit}`}></b></i></div>
+                    <div><span>{locale === "id" ? "Mingguan" : "Weekly"}</span><strong>{provider.weekly}</strong><i><b style={`width:${provider.weekly}`}></b></i></div>
+                  </div>
+                  <div
+                    class="hero-request"
+                    data-simulation-request
+                    data-running={locale === "id" ? "Agen menjalankan skrip" : "Agent running a script"}
+                    data-permission={locale === "id" ? "Izinkan perintah?" : "Allow command?"}
+                    data-denied={locale === "id" ? "Izin ditolak" : "Permission denied"}
+                    data-approved={locale === "id" ? "Izin diberikan" : "Permission granted"}
+                    data-question={locale === "id" ? "Agen membutuhkan jawaban" : "Agent needs an answer"}
+                    data-question-detail={locale === "id" ? "Lanjutkan setelah build selesai?" : "Continue after the build finishes?"}
+                    data-answered={locale === "id" ? "Jawaban diberikan" : "Answer provided"}
+                    data-answer-detail={locale === "id" ? "Ya, lanjutkan" : "Yes, continue"}
+                    data-script="npm run build"
+                  >
+                    <div class="hero-request-header"><strong data-simulation-title>{locale === "id" ? "Agen menjalankan skrip" : "Agent running a script"}</strong><span class="hero-request-meta">{locale === "id" ? "Baru saja" : "Just now"}</span></div>
+                    <span class="hero-request-command" data-simulation-detail>npm run build</span>
+                    <div class="hero-request-actions" data-simulation-actions hidden>
+                      <span>{locale === "id" ? "Jawab di terminal" : "Answer in terminal"}</span>
+                      <button type="button" data-simulation-decision="deny">{locale === "id" ? "Tolak" : "Deny"}</button>
+                      <button type="button" data-simulation-decision="always">{locale === "id" ? "Selalu izinkan" : "Always allow"}</button>
+                      <button type="button" data-simulation-decision="allow">{locale === "id" ? "Izinkan" : "Allow"}</button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+              </div>
+              <div class="hero-media-player" data-hero-menu-panel="media" hidden>
+                <div class="hero-media-art" aria-hidden="true"><span>♫</span></div>
+                <div class="hero-media-info">
+                  <strong data-media-title>Morning Light</strong>
+                  <span class="hero-media-artist">Tiba Tiba Notch · Demo</span>
+                  <div class="hero-media-progress" role="progressbar" aria-label={locale === "id" ? "Progres pemutaran demo" : "Demo playback progress"} aria-valuemin="0" aria-valuemax="180" aria-valuenow="42" data-media-progress><span></span></div>
+                  <div class="hero-media-time"><span data-media-time>0:42</span><span>3:00</span></div>
+                  <div class="hero-media-controls">
+                    <button type="button" data-media-previous aria-label={locale === "id" ? "Trek sebelumnya" : "Previous track"}>◀◀</button>
+                    <button type="button" class="hero-media-play" data-media-play aria-label={locale === "id" ? "Jeda demo" : "Pause demo"} data-play-label={locale === "id" ? "Putar demo" : "Play demo"} data-pause-label={locale === "id" ? "Jeda demo" : "Pause demo"}>Ⅱ</button>
+                    <button type="button" data-media-next aria-label={locale === "id" ? "Trek berikutnya" : "Next track"}>▶▶</button>
+                  </div>
+                </div>
+              </div>
+              <CommunityPreview locale={locale} hero />
+            </div>
           </div>
         </div>
-        <div
-          class="demo-panel agent-panel"
-          role="tabpanel"
-          id="panel-1"
-          aria-labelledby="tab-1"
-          hidden
-        >
-          <div class="demo-label">
-            <span class="status-dot"></span>{t.prompt}
-          </div><code>xcodebuild test -scheme TibaTibaNotch</code><p
-            class="agent-status"
-            aria-live="polite"
-          >
-          </p><div class="demo-actions">
-            <button data-status={t.approved}>{t.allow}</button><button
-              data-status={t.denied}>{t.deny}</button
-            ><button data-status={t.approved}>{t.always}</button><button
-              class="reset-agent">{t.reset}</button>
+        <div class="notch-ear right" aria-hidden="true"></div>
+      </div>
+
+      <!-- Background macOS Desktop Windows -->
+      <div class="desktop-windows" aria-hidden="true">
+        <div class="mac-window win-terminal">
+          <div class="win-titlebar">
+            <span class="win-lights">
+              <i class="mac-dot red"></i>
+              <i class="mac-dot yellow"></i>
+              <i class="mac-dot green"></i>
+            </span>
+            <span class="win-title">zsh · notch-desktop</span>
+          </div>
+          <div class="win-body mono">
+            <div class="term-line"><span class="prompt">~</span> claude</div>
+            <div class="term-line dim">Connecting hook 127.0.0.1:7842...</div>
+            <div class="term-line ok">Hook bridge active (waiting approval)</div>
+            <div class="term-line dim">$ ./macos/Scripts/build_universal.sh</div>
           </div>
         </div>
-        <div
-          class="demo-panel media-panel"
-          role="tabpanel"
-          id="panel-2"
-          aria-labelledby="tab-2"
-          hidden
-        >
-          <div class="media-row">
-            <svg class="mini-mascot" viewBox="0 0 240 104" aria-hidden="true"
-              ><path d={path} fill="#252b35" stroke="#677181"></path><circle
-                cx="100"
-                cy="54"
-                r="5"
-                fill="white"></circle><circle
-                cx="140"
-                cy="54"
-                r="5"
-                fill="#0a84ff"></circle><path
-                d="M112 69 Q120 76 128 69"
-                fill="none"
-                stroke="white"
-                stroke-width="3"></path></svg
-            ><div>
-              <strong>{t.track}</strong><small>{t.artist}</small>
-            </div><button class="play-button" type="button" aria-pressed="false"
-              >{t.play}</button>
-          </div><div class="progress"><span></span></div><div
-            class="source-pills"
-          >
-            <span>Apple Music</span><span>Spotify</span><span
-              >YouTube Music</span>
+
+        <div class="mac-window win-editor">
+          <div class="win-titlebar">
+            <span class="win-lights">
+              <i class="mac-dot red"></i>
+              <i class="mac-dot yellow"></i>
+              <i class="mac-dot green"></i>
+            </span>
+            <span class="win-title">NotchMascotView.swift</span>
+          </div>
+          <div class="win-body mono">
+            <div class="code-line">
+              <span class="kw">let</span> beat = t * (<span class="num">112.0</span> / <span class="num">60.0</span>)
+            </div>
+            <div class="code-line">
+              <span class="kw">let</span> hop = <span class="fn">abs</span>(<span class="fn">sin</span>(.pi * beat))
+            </div>
+            <div class="code-line">
+              <span class="kw">let</span> target = <span class="fn">computeLookTarget</span>(mouse)
+            </div>
+            <div class="code-line dim">// 60 FPS OLED canvas engine</div>
           </div>
         </div>
-        <div
-          class="demo-panel discord-panel"
-          role="tabpanel"
-          id="panel-3"
-          aria-labelledby="tab-3"
-          hidden
-        >
-          <div class="demo-label">
-            <span class="status-dot"></span> #general · Tiba Tiba Ngoding
-          </div><p>
-            OLED WebView <span aria-hidden="true">→</span> Desktop RPC
-          </p><div class="demo-actions">
-            <button class="voice-toggle" aria-pressed="false">{t.mute}</button
-            ><button class="voice-toggle" aria-pressed="false"
-              >{t.deafen}</button>
+      </div>
+
+      <!-- Authentic macOS Frosted Glass Dock -->
+      <div class="macos-dock">
+        <div class="dock-pill">
+          <button
+            type="button"
+            class="dock-item active dock-replay-btn"
+            data-replay-welcome
+            aria-label={locale === "id" ? "Putar ulang sambutan Tibi" : "Replay Tibi welcome"}
+            title={locale === "id" ? "Putar ulang sambutan Tibi" : "Replay Tibi welcome"}
+          >
+            <img
+              src={withBase("assets/app-icon.png")}
+              width="34"
+              height="34"
+              alt=""
+            />
+          </button>
+          <div class="dock-item tile" aria-hidden="true">
+            <img
+              src={withBase("assets/logos/claude.svg")}
+              width="22"
+              height="22"
+              alt=""
+            />
+          </div>
+          <div class="dock-item tile" aria-hidden="true">
+            <img
+              src={withBase("assets/logos/codex.svg")}
+              width="22"
+              height="22"
+              alt=""
+            />
+          </div>
+          <span class="dock-sep"></span>
+          <div class="dock-item tile" aria-hidden="true">
+            <img
+              src={withBase("assets/logos/spotify.svg")}
+              width="22"
+              height="22"
+              alt=""
+            />
+          </div>
+          <div class="dock-item tile" aria-hidden="true">
+            <img
+              src={withBase("assets/logos/apple-music.svg")}
+              width="22"
+              height="22"
+              alt=""
+            />
+          </div>
+          <div class="dock-item tile" aria-hidden="true">
+            <img
+              src={withBase("assets/logos/discord.svg")}
+              width="22"
+              height="22"
+              alt=""
+            />
           </div>
         </div>
       </div>
     </div>
-  </div><div class="hero-copy">
-    <h1>{t.headline}</h1><p>{t.lead}</p><div class="hero-actions">
-      <a
-        class="button primary"
-        href={siteMetadata.repos.releases}
-        target="_blank"
-        rel="noopener noreferrer"
-        >{t.primary} <span aria-hidden="true">↗</span></a
-      ><a class="button secondary" href={`#${t.anchors[2]}`}
-        >{t.secondary} <span aria-hidden="true">↓</span></a>
-    </div><p class="spec">{t.spec}</p>
   </div>
 </section>
-<script>
-  const demo = document.querySelector<HTMLElement>(".notch-demo");
-  if (demo) {
-    const tabs = [...demo.querySelectorAll<HTMLButtonElement>("[role=tab]")];
-    function select(i: number) {
-      tabs.forEach((tab, n) => {
-        const active = n === i;
-        tab.setAttribute("aria-selected", String(active));
-        tab.tabIndex = active ? 0 : -1;
-        const panel = document.getElementById(
-          tab.getAttribute("aria-controls")!,
-        );
-        if (panel) panel.hidden = !active;
-      });
-    }
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(i));
-      tab.addEventListener("keydown", (e) => {
-        let next = i;
-        if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
-        else if (e.key === "ArrowLeft")
-          next = (i + tabs.length - 1) % tabs.length;
-        else if (e.key === "Home") next = 0;
-        else if (e.key === "End") next = tabs.length - 1;
-        else return;
-        e.preventDefault();
-        select(next);
-        tabs[next].focus();
-      });
-    });
-    const mascot = demo.querySelector<HTMLElement>(".mascot-button");
-    const hint = demo.querySelector<HTMLElement>(".demo-hint");
-    let clicks = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    mascot?.addEventListener("click", () => {
-      clicks++;
-      clearTimeout(timer);
-      mascot.classList.remove("wink", "dizzy");
-      void mascot.offsetWidth;
-      const dizzy = clicks >= 3;
-      mascot.classList.add(dizzy ? "dizzy" : "wink");
-      if (hint)
-        hint.textContent = dizzy ? demo.dataset.dizzy! : demo.dataset.wink!;
-      timer = setTimeout(() => {
-        clicks = 0;
-        mascot.classList.remove("wink", "dizzy");
-        if (hint) hint.textContent = demo.dataset.ready!;
-      }, 1400);
-    });
-    mascot?.addEventListener("pointermove", (e) => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const box = mascot.getBoundingClientRect();
-      const eyes = mascot.querySelector<HTMLElement>(".eyes");
-      if (eyes)
-        eyes.style.transform = `translate(${((e.clientX - box.left - box.width / 2) / box.width) * 5}px, ${((e.clientY - box.top - box.height / 2) / box.height) * 3}px)`;
-    });
-    mascot?.addEventListener("pointerleave", () => {
-      const eyes = mascot.querySelector<HTMLElement>(".eyes");
-      if (eyes) eyes.style.transform = "";
-    });
-    demo
-      .querySelectorAll<HTMLButtonElement>(".swatches button")
-      .forEach((button) =>
-        button.addEventListener("click", () => {
-          demo.style.setProperty("--body", button.dataset.body!);
-          demo.style.setProperty("--eye", button.dataset.eye!);
-          demo.style.setProperty("--rim", button.dataset.eye!);
-          demo
-            .querySelectorAll(".swatches button")
-            .forEach((b) =>
-              b.setAttribute("aria-pressed", String(b === button)),
-            );
-        }),
-      );
-    const status = demo.querySelector<HTMLElement>(".agent-status");
-    demo.querySelectorAll<HTMLButtonElement>("[data-status]").forEach((b) =>
-      b.addEventListener("click", () => {
-        if (status) status.textContent = b.dataset.status!;
-      }),
-    );
-    demo.querySelector(".reset-agent")?.addEventListener("click", () => {
-      if (status) status.textContent = "";
-    });
-    const play = demo.querySelector<HTMLButtonElement>(".play-button");
-    play?.addEventListener("click", () => {
-      const playing = play.getAttribute("aria-pressed") !== "true";
-      play.setAttribute("aria-pressed", String(playing));
-      play.textContent = playing ? demo.dataset.pause! : demo.dataset.play!;
-      demo.classList.toggle("playing", playing);
-    });
-    demo
-      .querySelectorAll<HTMLButtonElement>(".voice-toggle")
-      .forEach((b) =>
-        b.addEventListener("click", () =>
-          b.setAttribute(
-            "aria-pressed",
-            String(b.getAttribute("aria-pressed") !== "true"),
-          ),
-        ),
-      );
-  }
-</script>
