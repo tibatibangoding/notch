@@ -8,7 +8,7 @@ const id = locale === "id";
 const title = id ? "Unduh Tiba Tiba Notch" : "Download Tiba Tiba Notch";
 const description = id ? "Bawa Tibi dan semua yang kamu butuhkan lebih dekat." : "Bring Tibi and everything you need closer.";
 ---
-<Layout locale={locale} title={title} description={description} canonicalPath={id ? "download/" : "en/download/"}>
+<Layout locale={locale} title={id ? "Unduh Tiba Tiba Notch untuk macOS | Apple Silicon & Intel" : "Download Tiba Tiba Notch for macOS | Apple Silicon & Intel"} description={id ? "Unduh Tiba Tiba Notch untuk macOS Monterey atau lebih baru. Dukungan Windows dan Linux sedang direncanakan." : "Download Tiba Tiba Notch for macOS Monterey or later. Windows and Linux support is planned."} canonicalPath={id ? "download/" : "en/download/"}>
   <section class="wrap resource-page">
     <header class="resource-heading"><h1>{title}</h1><p>{description}</p></header>
     <div class="platform-grid" data-download-page data-api-url={siteMetadata.repos.releasesApi}>

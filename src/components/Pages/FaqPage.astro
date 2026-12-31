@@ -4,7 +4,7 @@ import Layout from "@/layouts/Layout.astro";
 const { locale } = Astro.props as { locale: Locale };
 const id = locale === "id";
 const title = id ? "Pertanyaan yang sering diajukan" : "Frequently asked questions";
-const description = id ? "Temukan jawaban tentang Tiba Tiba Notch." : "Find answers about Tiba Tiba Notch.";
+const description = id ? "Temukan jawaban tentang perangkat yang didukung, unduhan, agen AI, musik, dan Discord di Tiba Tiba Notch." : "Find answers about supported devices, downloads, AI agents, music, and Discord in Tiba Tiba Notch.";
 const questions = id ? [
   ["Apa itu Tiba Tiba Notch?", "Tiba Tiba Notch menghadirkan akses cepat ke agen AI, musik, Discord, dan Tibi dari notch di layar komputermu."],
   ["Komputer apa yang didukung?", "Saat ini aplikasi dikembangkan untuk macOS Monterey 12 atau lebih baru, dengan prosesor Apple Silicon maupun Intel. Dukungan Windows dan Linux masih direncanakan."],

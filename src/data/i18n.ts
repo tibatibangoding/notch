@@ -3,9 +3,9 @@ export type Locale = "id" | "en";
 export const copy = {
   id: {
     title:
-      "Tiba Tiba Notch: Kendalikan AI Agent, Musik & Discord dari Notch Mac",
+      "Tiba Tiba Notch untuk macOS | AI, Musik & Discord",
     description:
-      "Aplikasi macOS native ringan yang mengubah notch MacBook jadi pusat komando untuk Claude Code, Codex, musik, Discord OLED, dan maskot interaktif Tibi.",
+      "Akses agen AI, musik, dan Discord dari notch MacBook bersama Tibi. Tersedia untuk macOS Monterey atau lebih baru, dengan Apple Silicon dan Intel.",
     htmlLang: "id",
     ogLocale: "id_ID",
     nav: ["Fitur", "Maskot", "Ekstensi", "Unduh"],
@@ -140,9 +140,9 @@ export const copy = {
     home: "Kembali ke beranda",
   },
   en: {
-    title: "Tiba Tiba Notch: AI Agents, Music & Discord in Your Mac's Notch",
+    title: "Tiba Tiba Notch for macOS | AI, Music & Discord",
     description:
-      "A lightweight native macOS app that turns your MacBook notch into a command center for Claude Code, Codex, music, OLED Discord, and the interactive Tibi mascot.",
+      "Access AI agents, music, and Discord from your MacBook notch with Tibi. Available for macOS Monterey or later, on Apple Silicon and Intel.",
     htmlLang: "en",
     ogLocale: "en_US",
     nav: ["Features", "Mascot", "Extensions", "Download"],
