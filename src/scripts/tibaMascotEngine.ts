@@ -1545,7 +1545,7 @@ export function mountTibaCanvases(options: {
     for (const inst of instances) {
       const { canvas, engine, role } = inst;
       const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) continue;
+      if (rect.width === 0 || rect.height === 0 || rect.bottom < 0 || rect.top > window.innerHeight || rect.right < 0 || rect.left > window.innerWidth) continue;
 
       if (pointer.active && !reducedMotion) {
         engine.setLookFromPointer(
@@ -1598,6 +1598,15 @@ export function mountTibaCanvases(options: {
 
   if (reducedMotion) {
     renderFrame(performance.now());
+    window.addEventListener("scroll", () => renderFrame(performance.now()), { passive: true });
+    window.addEventListener("resize", () => renderFrame(performance.now()), { passive: true });
+    for (const { engine } of instances) {
+      const onStateChange = engine.onStateChange;
+      engine.onStateChange = (snapshot) => {
+        onStateChange?.(snapshot);
+        requestAnimationFrame(renderFrame);
+      };
+    }
   } else {
     requestAnimationFrame(renderFrame);
   }
