@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 const SITE_URL = "https://tibatibangoding.github.io/notch";
-const paths = ["", "download/", "changelog/", "faq/"];
+const paths = ["", "download/", "changelog/", "faq/", "privacy-policy/", "terms-and-conditions/"];
 const urls = paths.flatMap((path) => {
   const alternates = [["id", path], ["en", `en/${path}`], ["x-default", path]]
     .map(([lang, target]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${SITE_URL}/${target}"/>`)

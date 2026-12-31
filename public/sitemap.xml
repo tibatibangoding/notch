@@ -48,4 +48,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/faq/"/>
   </url>
+  <url>
+    <loc>https://tibatibangoding.github.io/notch/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tibatibangoding.github.io/notch/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/privacy-policy/"/>
+  </url>
+  <url>
+    <loc>https://tibatibangoding.github.io/notch/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tibatibangoding.github.io/notch/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/privacy-policy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/privacy-policy/"/>
+  </url>
+  <url>
+    <loc>https://tibatibangoding.github.io/notch/terms-and-conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tibatibangoding.github.io/notch/terms-and-conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/terms-and-conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/terms-and-conditions/"/>
+  </url>
+  <url>
+    <loc>https://tibatibangoding.github.io/notch/en/terms-and-conditions/</loc>
+    <xhtml:link rel="alternate" hreflang="id" href="https://tibatibangoding.github.io/notch/terms-and-conditions/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tibatibangoding.github.io/notch/en/terms-and-conditions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://tibatibangoding.github.io/notch/terms-and-conditions/"/>
+  </url>
 </urlset>

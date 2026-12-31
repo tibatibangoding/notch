@@ -29,6 +29,8 @@ const home = withBase(locale === "id" ? "" : "en/");
     <div class="footer-bottom">
       <span>© {new Date().getFullYear()} Tiba Tiba Notch</span>
       <div class="footer-meta">
+        <a href={withBase(locale === "en" ? "en/privacy-policy/" : "privacy-policy/")}>{locale === "id" ? "Kebijakan Privasi" : "Privacy Policy"}</a>
+        <a href={withBase(locale === "en" ? "en/terms-and-conditions/" : "terms-and-conditions/")}>{locale === "id" ? "Syarat dan Ketentuan" : "Terms and Conditions"}</a>
         <span>{t.footerNote} <a href="https://tibatibangoding.github.io/" target="_blank" rel="noopener noreferrer">{siteMetadata.organization}</a></span>
       </div>
     </div>
