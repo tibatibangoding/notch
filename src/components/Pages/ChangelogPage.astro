@@ -15,7 +15,7 @@ const description = id ? "Ikuti pembaruan terbaru Tiba Tiba Notch." : "See the l
         <h2 data-release-title>{id ? "Memuat catatan rilis…" : "Loading release notes…"}</h2>
         <p data-release-description></p>
       </div>
-      <noscript><p class="release-noscript">{id ? "Aktifkan JavaScript untuk melihat catatan rilis." : "Enable JavaScript to view release notes."}</p></noscript>
+      <noscript><style>[data-release-empty] { display: none; }</style><p class="release-noscript">{id ? "Aktifkan JavaScript untuk melihat catatan rilis." : "Enable JavaScript to view release notes."}</p></noscript>
       <ol data-release-list></ol>
     </div>
   </section>
