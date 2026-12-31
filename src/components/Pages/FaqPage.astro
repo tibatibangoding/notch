@@ -1,0 +1,33 @@
+---
+import type { Locale } from "@/data/i18n";
+import Layout from "@/layouts/Layout.astro";
+const { locale } = Astro.props as { locale: Locale };
+const id = locale === "id";
+const title = id ? "Pertanyaan yang sering diajukan" : "Frequently asked questions";
+const description = id ? "Temukan jawaban tentang Tiba Tiba Notch." : "Find answers about Tiba Tiba Notch.";
+const questions = id ? [
+  ["Apa itu Tiba Tiba Notch?", "Tiba Tiba Notch menghadirkan akses cepat ke agen AI, musik, Discord, dan Tibi dari notch di layar komputermu."],
+  ["Komputer apa yang didukung?", "Saat ini aplikasi dikembangkan untuk macOS Monterey 12 atau lebih baru, dengan prosesor Apple Silicon maupun Intel. Dukungan Windows dan Linux masih direncanakan."],
+  ["Bagaimana cara mengunduhnya?", "Buka halaman unduhan untuk melihat versi yang tersedia dan informasi rilis terbaru."],
+  ["Bagaimana cara menghubungkan YouTube Music?", "Pasang ekstensi pendamping yang sesuai dengan browser kamu untuk menghubungkan YouTube Music dengan aplikasi."],
+  ["Agen AI apa saja yang didukung?", "Tiba Tiba Notch mendukung Claude Code, Codex, Antigravity, OpenCode, dan Hermes. Tibi akan memberi tahu saat agen membutuhkan perhatianmu."],
+  ["Apakah Discord bisa digunakan dari notch?", "Kamu bisa membuka Discord dari notch. Panggilan suara menggunakan aplikasi Discord di komputermu."],
+] : [
+  ["What is Tiba Tiba Notch?", "Tiba Tiba Notch brings quick access to AI agents, music, Discord, and Tibi to the notch on your computer."],
+  ["Which computers are supported?", "The app is currently developed for macOS Monterey 12 or later, on both Apple Silicon and Intel. Windows and Linux support is planned."],
+  ["How do I download it?", "Visit the downloads page to see available versions and the latest release information."],
+  ["How do I connect YouTube Music?", "Install the companion extension for your browser to connect YouTube Music to the app."],
+  ["Which AI agents are supported?", "Tiba Tiba Notch supports Claude Code, Codex, Antigravity, OpenCode, and Hermes. Tibi will let you know when an agent needs your attention."],
+  ["Can I use Discord from the notch?", "You can open Discord from the notch. Voice calls use the Discord app on your computer."],
+];
+---
+<Layout locale={locale} title={`${title} · Tiba Tiba Notch`} description={description} canonicalPath={id ? "faq/" : "en/faq/"}>
+  <section class="wrap resource-page">
+    <header class="resource-heading"><h1>{title}</h1><p>{description}</p></header>
+    <div class="faq-list">
+      {questions.map(([question, answer]) => (
+        <details class="faq-item"><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>
+      ))}
+    </div>
+  </section>
+</Layout>
