@@ -15,5 +15,5 @@ export const siteMetadata = {
       "https://github.com/tibatibangoding/notch-extension-chrome",
     web: "https://github.com/tibatibangoding/notch",
   },
-  ogImage: "assets/app-icon-512.png",
+  ogImage: "assets/og-cover.png",
 };

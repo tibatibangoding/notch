@@ -4,4 +4,5 @@ export interface PageSEOProps {
   title: string;
   description: string;
   canonicalPath: string;
+  noindex?: boolean;
 }

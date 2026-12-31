@@ -7,9 +7,21 @@ import "@/styles/global.css";
 import ThemeProvider from "@/providers/ThemeProvider.astro";
 import Navbar from "@/components/Mixins/Navbar/index.astro";
 import Footer from "@/components/Mixins/Footer.astro";
-const { locale, title, description, canonicalPath } =
+const { locale, title, description, canonicalPath, noindex = false } =
   Astro.props as PageSEOProps;
 const alternatePath = canonicalPath.replace(/^en\//, "");
+const pageUrl = absoluteUrl(canonicalPath);
+const imageUrl = absoluteUrl(siteMetadata.ogImage);
+const imageAlt = locale === "id" ? "Tiba Tiba Notch untuk macOS: AI, musik, dan Discord lebih dekat bersama Tibi" : "Tiba Tiba Notch for macOS: AI, music, and Discord with Tibi";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${absoluteUrl("")}#organization`, name: siteMetadata.organization, url: "https://tibatibangoding.github.io/" },
+    { "@type": "WebSite", "@id": `${absoluteUrl("")}#website`, name: siteMetadata.name, url: absoluteUrl(""), publisher: { "@id": `${absoluteUrl("")}#organization` } },
+    { "@type": "WebPage", "@id": `${pageUrl}#webpage`, url: pageUrl, name: title, description, inLanguage: locale, isPartOf: { "@id": `${absoluteUrl("")}#website` } },
+    ...(["", "download/"].includes(alternatePath) ? [{ "@type": "SoftwareApplication", name: siteMetadata.name, description, url: pageUrl, image: imageUrl, applicationCategory: "UtilitiesApplication", operatingSystem: "macOS 12 Monterey or later", publisher: { "@id": `${absoluteUrl("")}#organization` } }] : []),
+  ],
+};
 ---
 
 <!doctype html>
@@ -19,7 +31,8 @@ const alternatePath = canonicalPath.replace(/^en\//, "");
       name="viewport"
       content="width=device-width, initial-scale=1"
     /><title>{title}</title><meta name="description" content={description} />
-    <link rel="canonical" href={absoluteUrl(canonicalPath)} /><link
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <>
+    <link rel="canonical" href={pageUrl} /><link
       rel="alternate"
       hreflang="id"
       href={absoluteUrl(alternatePath)}
@@ -28,12 +41,14 @@ const alternatePath = canonicalPath.replace(/^en\//, "");
       hreflang="x-default"
       href={absoluteUrl(alternatePath)}
     />
-    <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} /><link
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")} />
+    </>}
+    <link rel="icon" type="image/png" sizes="16x16" href={withBase("favicon-16x16.png")} /><link
       rel="icon"
       type="image/png"
       sizes="32x32"
       href={withBase("favicon-32x32.png")}
-    /><link rel="apple-touch-icon" href={withBase("apple-touch-icon.png")} />
+    /><link rel="apple-touch-icon" sizes="180x180" href={withBase("apple-touch-icon.png")} />
     <meta property="og:type" content="website" /><meta
       property="og:title"
       content={title}
@@ -41,9 +56,12 @@ const alternatePath = canonicalPath.replace(/^en\//, "");
       property="og:url"
       content={absoluteUrl(canonicalPath)}
     /><meta property="og:locale" content={copy[locale].ogLocale} /><meta
+      property="og:locale:alternate" content={copy[locale === "id" ? "en" : "id"].ogLocale} /><meta
+      property="og:site_name" content={siteMetadata.name} /><meta
       property="og:image"
-      content={absoluteUrl(siteMetadata.ogImage)}
-    /><meta name="twitter:card" content="summary" />
+      content={imageUrl}
+    /><meta property="og:image:alt" content={imageAlt} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} /><meta name="twitter:image" content={imageUrl} /><meta name="twitter:image:alt" content={imageAlt} />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link
       rel="preconnect"
       href="https://fonts.gstatic.com"
