@@ -1,56 +1,83 @@
 ---
 import type { Locale } from "@/data/i18n";
 import { copy } from "@/data/i18n";
-import { siteMetadata } from "@/data/siteMetadata";
 import { withBase } from "@/lib/paths";
 import ThemeToggle from "@/components/Common/ThemeToggle.astro";
+
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
 const home = withBase(locale === "id" ? "" : "en/");
+const currentPath = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/+$/, ""), "").replace(/^\/(?:en\/)?/, "").replace(/^en\/?$/, "");
+const languagePath = (language: Locale) => withBase(`${language === "en" ? "en/" : ""}${currentPath}`);
+const downloads = withBase(locale === "en" ? "en/download/" : "download/");
+const changelog = withBase(locale === "en" ? "en/changelog/" : "changelog/");
 ---
 
 <header class="header">
   <div class="header-inner wrap">
-    <a class="brand" href={home}
-      ><img
+    <a class="brand" href={home}>
+      <img
         src={withBase("assets/app-icon.png")}
         width="28"
         height="28"
         alt=""
-      /><span>Tiba Tiba Notch</span></a
-    >
+      />
+      <span>Tiba Tiba Notch</span>
+    </a>
+
     <nav class="nav" id="navigation" aria-label="Navigation">
-      {t.nav.map((label, i) => <a href={`${home}#${t.anchors[i]}`}>{label}</a>)}
+      {t.nav.slice(0, 3).map((label, i) => <a href={`${home}#${t.anchors[i]}`}>{label}</a>)}
+      <a href={changelog}>{locale === "id" ? "Catatan Rilis" : "Changelog"}</a>
+      <a class="nav-mobile-download" href={downloads}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg> {t.navCta}</a>
     </nav>
+
     <div class="header-actions">
       <div class="languages" aria-label={t.language}>
         <a
-          href={withBase("")}
+          href={languagePath("en")}
+          lang="en"
+          hreflang="en"
+          aria-label="English"
+          aria-current={locale === "en" ? "page" : undefined}>EN</a
+        >
+        <a
+          href={languagePath("id")}
+          lang="id"
+          hreflang="id"
+          aria-label="Bahasa Indonesia"
           aria-current={locale === "id" ? "page" : undefined}>ID</a
-        ><a
-          href={withBase("en/")}
-          aria-current={locale === "en" ? "page" : undefined}>EN</a>
-      </div><ThemeToggle label={t.theme} /><a
-        class="github-link"
-        href={siteMetadata.repos.desktop}
-        target="_blank"
-        rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a
-      ><button
+        >
+      </div>
+      <ThemeToggle label={t.theme} />
+      <a
+        class="nav-download"
+        href={downloads}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path><path d="M12 15V3"></path></svg>
+        <span>{t.navCta}</span>
+      </a>
+      <button
         class="menu-toggle"
         type="button"
         aria-label={t.menu}
         aria-controls="navigation"
         aria-expanded="false"
-        ><svg
+      >
+        <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          stroke-width="1.6"
-          aria-hidden="true"><path d="M4 8h16M4 16h16"></path></svg
-        ></button>
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 8h16M4 16h16"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
 <script>
   const header = document.querySelector<HTMLElement>(".header");
   const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
@@ -71,7 +98,7 @@ const home = withBase(locale === "id" ? "" : "en/");
   });
   window.addEventListener(
     "scroll",
-    () => header?.classList.toggle("scrolled", window.scrollY > 4),
+    () => header?.classList.toggle("scrolled", window.scrollY > 8),
     { passive: true },
   );
 </script>

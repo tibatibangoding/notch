@@ -3,44 +3,49 @@ import type { Locale } from "@/data/i18n";
 import { copy } from "@/data/i18n";
 import { siteMetadata } from "@/data/siteMetadata";
 import { withBase } from "@/lib/paths";
+
 const { locale } = Astro.props as { locale: Locale };
 const t = copy[locale];
+const home = withBase(locale === "id" ? "" : "en/");
 ---
 
-<footer>
-  <div class="wrap footer-inner">
-    <div>
-      <a class="brand" href={withBase(locale === "id" ? "" : "en/")}
-        ><img
-          src={withBase("assets/app-icon.png")}
-          alt=""
-          width="28"
-          height="28"
-        />Tiba Tiba Notch</a
-      ><p>{t.footer} {siteMetadata.organization}</p>
-    </div><nav aria-label="GitHub">
-      <a
-        href={siteMetadata.repos.desktop}
-        target="_blank"
-        rel="noopener noreferrer">Desktop</a
-      ><a
-        href={siteMetadata.repos.firefoxExtension}
-        target="_blank"
-        rel="noopener noreferrer">Firefox / Zen</a
-      ><a
-        href={siteMetadata.repos.chromeExtension}
-        target="_blank"
-        rel="noopener noreferrer">Chrome</a
-      ><a
-        href={siteMetadata.repos.web}
-        target="_blank"
-        rel="noopener noreferrer">Website</a>
-    </nav><div class="languages" aria-label={t.language}>
-      <a href={withBase("")} aria-current={locale === "id" ? "page" : undefined}
-        >ID</a
-      ><a
-        href={withBase("en/")}
-        aria-current={locale === "en" ? "page" : undefined}>EN</a>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand-block">
+        <a class="brand" href={home}>
+          <img src={withBase("assets/app-icon.png")} alt="" width="30" height="30" />
+          <span>Tiba Tiba Notch</span>
+        </a>
+        <p>{locale === "id" ? "Semua yang kamu butuhkan, cukup dari notch." : "Everything you need, right in your notch."}</p>
+      </div>
+      <nav aria-label={locale === "id" ? "Navigasi footer" : "Footer navigation"}>
+        {t.nav.slice(0, 3).map((label, i) => <a href={`${home}#${t.anchors[i]}`}>{label}</a>)}
+        <a href={withBase(locale === "en" ? "en/changelog/" : "changelog/")}>{locale === "id" ? "Catatan Rilis" : "Changelog"}</a>
+        <a href={withBase(locale === "en" ? "en/faq/" : "faq/")}>FAQ</a>
+        <a href={withBase(locale === "en" ? "en/download/" : "download/")}>{t.navCta}</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} Tiba Tiba Notch</span>
+      <div class="footer-meta">
+        <span>{t.footerNote} <a href="https://tibatibangoding.github.io/" target="_blank" rel="noopener noreferrer">{siteMetadata.organization}</a></span>
+      </div>
     </div>
   </div>
+  <button class="scroll-top" type="button" aria-label={locale === "id" ? "Kembali ke atas" : "Back to top"} hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg>
+  </button>
 </footer>
+
+<script>
+  const scrollTopButton = document.querySelector<HTMLButtonElement>(".scroll-top");
+  const updateScrollTop = () => {
+    if (scrollTopButton) scrollTopButton.hidden = window.scrollY <= 300;
+  };
+  updateScrollTop();
+  window.addEventListener("scroll", updateScrollTop, { passive: true });
+  scrollTopButton?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+</script>
