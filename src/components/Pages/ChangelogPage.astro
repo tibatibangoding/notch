@@ -1,7 +1,6 @@
 ---
 import type { Locale } from "@/data/i18n";
 import Layout from "@/layouts/Layout.astro";
-import { siteMetadata } from "@/data/siteMetadata";
 const { locale } = Astro.props as { locale: Locale };
 const id = locale === "id";
 const title = id ? "Catatan rilis" : "Changelog";
@@ -10,19 +9,24 @@ const description = id ? "Ikuti pembaruan terbaru Tiba Tiba Notch." : "See the l
 <Layout locale={locale} title={`${title} · Tiba Tiba Notch`} description={description} canonicalPath={id ? "changelog/" : "en/changelog/"}>
   <section class="wrap resource-page">
     <header class="resource-heading"><h1>{title}</h1><p>{description}</p></header>
-    <div class="release-list" data-changelog data-api-url="https://api.github.com/repos/tibatibangoding/notch-desktop/releases?per_page=20" data-empty={id ? "Belum ada catatan rilis yang tersedia." : "No release notes are available yet."} data-unavailable={id ? "Catatan rilis belum dapat dimuat. Coba lihat halaman rilis di GitHub." : "Release notes could not be loaded. Check the GitHub releases page."}>
-      <p class="release-message" data-release-message aria-live="polite">{id ? "Memuat catatan rilis…" : "Loading release notes…"}</p>
-      <noscript><p>{id ? "Lihat catatan rilis di GitHub." : "View release notes on GitHub."}</p></noscript>
+    <div class="release-list" data-changelog data-api-url="https://api.github.com/repos/tibatibangoding/notch-desktop/releases?per_page=20" data-empty-title={id ? "Belum ada catatan rilis" : "No releases yet"} data-empty-description={id ? "Pembaruan Tiba Tiba Notch akan muncul di sini setelah tersedia." : "Tiba Tiba Notch updates will appear here when available."} data-error-title={id ? "Catatan rilis belum dapat dimuat" : "Could not load release notes"} data-error-description={id ? "Coba kembali beberapa saat lagi." : "Please try again later."}>
+      <div class="release-empty" data-release-empty role="status" aria-live="polite">
+        <span class="release-empty-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span>
+        <h2 data-release-title>{id ? "Memuat catatan rilis…" : "Loading release notes…"}</h2>
+        <p data-release-description></p>
+      </div>
+      <noscript><p class="release-noscript">{id ? "Aktifkan JavaScript untuk melihat catatan rilis." : "Enable JavaScript to view release notes."}</p></noscript>
       <ol data-release-list></ol>
-      <a class="resource-link" href={siteMetadata.repos.releases} target="_blank" rel="noopener noreferrer">{id ? "Lihat rilis di GitHub" : "View GitHub releases"} ↗</a>
     </div>
   </section>
 </Layout>
 <script>
   const page = document.querySelector<HTMLElement>("[data-changelog]");
-  const message = page?.querySelector<HTMLElement>("[data-release-message]");
+  const empty = page?.querySelector<HTMLElement>("[data-release-empty]");
+  const title = page?.querySelector<HTMLElement>("[data-release-title]");
+  const description = page?.querySelector<HTMLElement>("[data-release-description]");
   const list = page?.querySelector<HTMLOListElement>("[data-release-list]");
-  if (page?.dataset.apiUrl && message && list) {
+  if (page?.dataset.apiUrl && empty && title && description && list) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 4500);
     fetch(page.dataset.apiUrl, { signal: controller.signal })
@@ -30,7 +34,11 @@ const description = id ? "Ikuti pembaruan terbaru Tiba Tiba Notch." : "See the l
       .then((releases: { tag_name?: string; name?: string; published_at?: string; body?: string; draft?: boolean; prerelease?: boolean }[]) => {
         if (!Array.isArray(releases)) throw new Error("Invalid releases");
         const published = releases.filter((release) => !release.draft && !release.prerelease && release.tag_name);
-        message.textContent = published.length ? "" : page.dataset.empty ?? "";
+        empty.hidden = published.length > 0;
+        if (!published.length) {
+          title.textContent = page.dataset.emptyTitle ?? "";
+          description.textContent = page.dataset.emptyDescription ?? "";
+        }
         published.forEach((release) => {
           const item = document.createElement("li");
           const title = document.createElement("h2");
@@ -46,7 +54,10 @@ const description = id ? "Ikuti pembaruan terbaru Tiba Tiba Notch." : "See the l
           list.append(item);
         });
       })
-      .catch(() => { message.textContent = page.dataset.unavailable ?? ""; })
+      .catch(() => {
+        title.textContent = page.dataset.errorTitle ?? "";
+        description.textContent = page.dataset.errorDescription ?? "";
+      })
       .finally(() => clearTimeout(timer));
   }
 </script>

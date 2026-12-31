@@ -1779,9 +1779,12 @@ h3 {
 .release-list h2 { margin: 0; font-size: 22px; }
 .release-list time { display: block; margin-top: 5px; color: var(--muted); font-size: 13px; }
 .release-notes { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; }
-.release-message { color: var(--muted); }
-.release-message:empty { display: none; }
-.resource-link { display: inline-block; margin-top: 20px; color: var(--accent); font-weight: 600; }
+.release-empty { display: flex; flex-direction: column; align-items: center; padding: 52px 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); text-align: center; }
+.release-empty[hidden] { display: none; }
+.release-empty-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 16px; background: var(--surface-alt); color: var(--accent); }
+.release-empty h2 { font-size: 20px; }
+.release-empty p, .release-noscript { margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.release-empty p:empty { display: none; }
 @media (max-width: 760px) { .platform-grid { grid-template-columns: 1fr; } .resource-page { padding-top: 36px; } }
 
 .faq-list { max-width: 800px; margin: 0 auto; border-top: 1px solid var(--line); }
