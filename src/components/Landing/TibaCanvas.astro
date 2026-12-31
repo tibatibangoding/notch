@@ -1,0 +1,31 @@
+---
+import type { MascotMood } from "@/scripts/tibaMascotEngine";
+
+interface Props {
+  role: string;
+  mood?: MascotMood;
+  accent?: string;
+  interactive?: boolean;
+  label?: string;
+  class?: string;
+}
+
+const {
+  role,
+  mood = "calm",
+  accent,
+  interactive = true,
+  label = "Interactive Tibi mascot",
+  class: className = "",
+} = Astro.props;
+---
+
+<canvas
+  class={`tiba-canvas ${interactive ? "is-interactive" : ""} ${className}`}
+  data-tiba-canvas={role}
+  data-tiba-mood={mood}
+  data-tiba-accent={accent}
+  data-tiba-interactive={interactive ? "true" : "false"}
+  role={interactive ? "button" : "img"}
+  tabindex={interactive ? 0 : undefined}
+  aria-label={label}></canvas>
