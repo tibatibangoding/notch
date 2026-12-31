@@ -1,5 +1,6 @@
 import { writeFileSync } from "node:fs";
-const SITE_URL = "https://tibatibangoding.github.io/notch";
+import { siteMetadata } from "../src/data/siteMetadata";
+const SITE_URL = siteMetadata.siteUrl;
 const paths = ["", "download/", "changelog/", "faq/", "privacy-policy/", "terms-and-conditions/"];
 const urls = paths.flatMap((path) => {
   const alternates = [["id", path], ["en", `en/${path}`], ["x-default", path]]
