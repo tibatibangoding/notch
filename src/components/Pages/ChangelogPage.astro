@@ -1,0 +1,52 @@
+---
+import type { Locale } from "@/data/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { siteMetadata } from "@/data/siteMetadata";
+const { locale } = Astro.props as { locale: Locale };
+const id = locale === "id";
+const title = id ? "Catatan rilis" : "Changelog";
+const description = id ? "Ikuti pembaruan terbaru Tiba Tiba Notch." : "See the latest updates to Tiba Tiba Notch.";
+---
+<Layout locale={locale} title={`${title} · Tiba Tiba Notch`} description={description} canonicalPath={id ? "changelog/" : "en/changelog/"}>
+  <section class="wrap resource-page">
+    <header class="resource-heading"><h1>{title}</h1><p>{description}</p></header>
+    <div class="release-list" data-changelog data-api-url="https://api.github.com/repos/tibatibangoding/notch-desktop/releases?per_page=20" data-empty={id ? "Belum ada catatan rilis yang tersedia." : "No release notes are available yet."} data-unavailable={id ? "Catatan rilis belum dapat dimuat. Coba lihat halaman rilis di GitHub." : "Release notes could not be loaded. Check the GitHub releases page."}>
+      <p class="release-message" data-release-message aria-live="polite">{id ? "Memuat catatan rilis…" : "Loading release notes…"}</p>
+      <noscript><p>{id ? "Lihat catatan rilis di GitHub." : "View release notes on GitHub."}</p></noscript>
+      <ol data-release-list></ol>
+      <a class="resource-link" href={siteMetadata.repos.releases} target="_blank" rel="noopener noreferrer">{id ? "Lihat rilis di GitHub" : "View GitHub releases"} ↗</a>
+    </div>
+  </section>
+</Layout>
+<script>
+  const page = document.querySelector<HTMLElement>("[data-changelog]");
+  const message = page?.querySelector<HTMLElement>("[data-release-message]");
+  const list = page?.querySelector<HTMLOListElement>("[data-release-list]");
+  if (page?.dataset.apiUrl && message && list) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    fetch(page.dataset.apiUrl, { signal: controller.signal })
+      .then((response) => { if (!response.ok) throw new Error("Release request failed"); return response.json(); })
+      .then((releases: { tag_name?: string; name?: string; published_at?: string; body?: string; draft?: boolean; prerelease?: boolean }[]) => {
+        if (!Array.isArray(releases)) throw new Error("Invalid releases");
+        const published = releases.filter((release) => !release.draft && !release.prerelease && release.tag_name);
+        message.textContent = published.length ? "" : page.dataset.empty ?? "";
+        published.forEach((release) => {
+          const item = document.createElement("li");
+          const title = document.createElement("h2");
+          title.textContent = release.name || release.tag_name || "";
+          item.append(title);
+          if (release.published_at && !Number.isNaN(Date.parse(release.published_at))) {
+            const date = document.createElement("time");
+            date.dateTime = release.published_at;
+            date.textContent = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "long" }).format(new Date(release.published_at));
+            item.append(date);
+          }
+          if (release.body) { const body = document.createElement("p"); body.className = "release-notes"; body.textContent = release.body; item.append(body); }
+          list.append(item);
+        });
+      })
+      .catch(() => { message.textContent = page.dataset.unavailable ?? ""; })
+      .finally(() => clearTimeout(timer));
+  }
+</script>
