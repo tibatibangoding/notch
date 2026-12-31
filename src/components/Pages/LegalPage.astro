@@ -1,0 +1,54 @@
+---
+import type { Locale } from "@/data/i18n";
+import Layout from "@/layouts/Layout.astro";
+import { siteMetadata } from "@/data/siteMetadata";
+
+const { locale, kind } = Astro.props as { locale: Locale; kind: "privacy" | "terms" };
+const id = locale === "id";
+const privacy = kind === "privacy";
+const slug = privacy ? "privacy-policy/" : "terms-and-conditions/";
+const title = privacy ? (id ? "Kebijakan Privasi" : "Privacy Policy") : (id ? "Syarat dan Ketentuan" : "Terms and Conditions");
+const description = privacy
+  ? (id ? "Cara aplikasi Tiba Tiba Notch menggunakan dan menyimpan informasi." : "How the Tiba Tiba Notch app uses and stores information.")
+  : (id ? "Ketentuan penggunaan aplikasi Tiba Tiba Notch." : "Terms for using the Tiba Tiba Notch app.");
+const sections = privacy
+  ? (id ? [
+      { heading: "Cakupan", text: "Kebijakan ini menjelaskan penggunaan informasi dalam aplikasi desktop Tiba Tiba Notch dan ekstensi pendampingnya yang dikembangkan oleh Tiba Tiba Ngoding." },
+      { heading: "Aplikasi dan ekstensi", text: "Aplikasi menyimpan pengaturannya di komputer. Saat agen AI meminta izin atau jawaban, aplikasi menerima informasi permintaan untuk ditampilkan kepadamu. Informasi tersebut dapat mencakup perintah atau rincian pekerjaan yang diberikan agen." },
+      { heading: "Ekstensi YouTube Music", text: "Saat digunakan, ekstensi membaca informasi pemutaran YouTube Music dan bertukar informasi dengan aplikasi di komputer yang sama. Pengaturan ekstensi disimpan di penyimpanan browser." },
+      { heading: "Layanan yang kamu gunakan", text: "Fitur Discord, YouTube Music, layanan musik, dan agen AI berinteraksi dengan layanan yang kamu pilih. Layanan tersebut memiliki kebijakan privasinya sendiri. Pemeriksaan pembaruan juga dapat menghubungi alamat pembaruan yang dikonfigurasi di aplikasi." },
+      { heading: "Mengelola informasi", text: "Kamu dapat mengubah pengaturan aplikasi dan menghapus data ekstensi melalui pengaturan browser. Permintaan terkait data yang diproses layanan lain perlu diajukan kepada penyedia layanan tersebut. Hak atas data pribadi bergantung pada peraturan yang berlaku di tempatmu." },
+      { heading: "Perubahan dan pertanyaan", text: "Kebijakan ini dapat diperbarui saat fitur atau cara penggunaan informasi berubah. Untuk pertanyaan, hubungi pengelola melalui repositori proyek. Laporan di GitHub dapat terlihat publik, jadi jangan sertakan informasi pribadi atau rahasia." },
+    ] : [
+      { heading: "Scope", text: "This policy describes how the Tiba Tiba Notch desktop app and its companion extensions, developed by Tiba Tiba Ngoding, use information." },
+      { heading: "App and extensions", text: "The app stores its settings on your computer. When an AI agent requests permission or an answer, the app receives the request information to display it to you. This may include commands or task details provided by the agent." },
+      { heading: "YouTube Music extension", text: "When in use, the extension reads YouTube Music playback information and exchanges it with the app on the same computer. Extension settings are stored in browser storage." },
+      { heading: "Services you use", text: "Discord, YouTube Music, music services, and AI agent features interact with the services you choose. Those services have their own privacy policies. Update checks may also contact the update address configured in the app." },
+      { heading: "Managing information", text: "You can change app settings and remove extension data through your browser settings. Requests concerning data processed by another service should be directed to that provider. Your personal data rights depend on the laws applicable where you live." },
+      { heading: "Changes and questions", text: "This policy may be updated when features or information practices change. For questions, contact the maintainers through the project repository. GitHub reports may be public, so do not include personal or confidential information." },
+    ])
+  : (id ? [
+      { heading: "Penggunaan", text: "Syarat ini berlaku untuk penggunaan aplikasi desktop Tiba Tiba Notch dan ekstensi pendampingnya. Gunakan aplikasi sesuai hukum yang berlaku dan hormati hak pengguna lain serta penyedia layanan yang terhubung." },
+      { heading: "Aplikasi dan fitur", text: "Fitur dan ketersediaan dapat berubah. Beberapa fitur memerlukan aplikasi, ekstensi, akun, atau layanan pihak ketiga. Tinjau permintaan agen AI sebelum memberikan izin dan pastikan kamu memahami tindakan yang akan dijalankan." },
+      { heading: "Layanan pihak ketiga", text: "Discord, YouTube Music, penyedia musik, GitHub, dan agen AI memiliki syarat dan kebijakan masing-masing. Penggunaan layanan tersebut tunduk pada ketentuan penyedianya." },
+      { heading: "Konten dan hak", text: "Nama, logo, dan materi milik masing-masing pemiliknya. Ketentuan lisensi yang disertakan bersama kode atau distribusi berlaku untuk materi tersebut." },
+      { heading: "Ketersediaan dan tanggung jawab", text: "Tiba Tiba Notch disediakan sebagaimana adanya. Kami tidak menjamin layanan selalu tersedia atau bebas kesalahan. Sejauh diizinkan hukum, tanggung jawab atas kerugian yang timbul dari penggunaan layanan dibatasi sesuai hukum yang berlaku." },
+      { heading: "Perubahan dan pertanyaan", text: "Syarat ini dapat diperbarui untuk mencerminkan perubahan layanan. Pertanyaan dapat disampaikan kepada pengelola melalui repositori proyek. Laporan di GitHub dapat terlihat publik, jadi jangan sertakan informasi pribadi atau rahasia." },
+    ] : [
+      { heading: "Use", text: "These terms apply to the Tiba Tiba Notch desktop app and its companion extensions. Use them in accordance with applicable law and respect the rights of other users and connected service providers." },
+      { heading: "App and features", text: "Features and availability may change. Some features require third-party apps, extensions, accounts, or services. Review AI agent requests before granting permission and make sure you understand the proposed action." },
+      { heading: "Third-party services", text: "Discord, YouTube Music, music providers, GitHub, and AI agents have their own terms and policies. Your use of those services is subject to their providers’ terms." },
+      { heading: "Content and rights", text: "Names, logos, and materials belong to their respective owners. License terms included with code or distributions apply to those materials." },
+      { heading: "Availability and responsibility", text: "Tiba Tiba Notch is provided as is. We do not guarantee that the service will always be available or error-free. To the extent permitted by law, liability for losses arising from use of the service is limited as permitted by applicable law." },
+      { heading: "Changes and questions", text: "These terms may be updated to reflect changes to the service. Questions can be raised with the maintainers through the project repository. GitHub reports may be public, so do not include personal or confidential information." },
+    ]);
+---
+<Layout locale={locale} title={`${title} · Tiba Tiba Notch`} description={description} canonicalPath={`${id ? "" : "en/"}${slug}`}>
+  <article class="wrap resource-page legal-page">
+    <header class="legal-heading"><h1>{title}</h1><p>{id ? "Terakhir diperbarui: 31 Desember 2026" : "Last updated: December 31, 2026"}</p></header>
+    <div class="legal-content">
+      {sections.map((section) => <section><h2>{section.heading}</h2><p>{section.text}</p></section>)}
+      <a href={`${siteMetadata.repos.web}/issues`} target="_blank" rel="noopener noreferrer">{id ? "Hubungi pengelola di GitHub" : "Contact the maintainers on GitHub"} ↗</a>
+    </div>
+  </article>
+</Layout>

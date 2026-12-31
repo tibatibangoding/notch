@@ -1795,6 +1795,15 @@ h3 {
 .faq-item[open] summary span { transform: rotate(45deg); }
 .faq-item p { margin: 0 0 22px; max-width: 68ch; color: var(--muted); line-height: 1.7; }
 
+.legal-page { max-width: 840px; }
+.legal-heading { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+.legal-heading h1 { font-size: clamp(2.3rem, 5vw, 4rem); }
+.legal-heading p { margin: 16px 0 0; color: var(--muted); font-size: 13px; }
+.legal-content section { margin-top: 36px; }
+.legal-content h2 { font-size: 21px; letter-spacing: -0.02em; }
+.legal-content p { margin: 12px 0 0; color: var(--muted); line-height: 1.8; }
+.legal-content > a { display: inline-block; margin-top: 28px; color: var(--accent); font-weight: 600; }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
 .footer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; padding: 48px 0 36px; }
