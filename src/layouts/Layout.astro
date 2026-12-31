@@ -9,6 +9,7 @@ import Navbar from "@/components/Mixins/Navbar/index.astro";
 import Footer from "@/components/Mixins/Footer.astro";
 const { locale, title, description, canonicalPath } =
   Astro.props as PageSEOProps;
+const alternatePath = canonicalPath.replace(/^en\//, "");
 ---
 
 <!doctype html>
@@ -21,11 +22,11 @@ const { locale, title, description, canonicalPath } =
     <link rel="canonical" href={absoluteUrl(canonicalPath)} /><link
       rel="alternate"
       hreflang="id"
-      href={absoluteUrl("")}
-    /><link rel="alternate" hreflang="en" href={absoluteUrl("en/")} /><link
+      href={absoluteUrl(alternatePath)}
+    /><link rel="alternate" hreflang="en" href={absoluteUrl(`en/${alternatePath}`)} /><link
       rel="alternate"
       hreflang="x-default"
-      href={absoluteUrl("")}
+      href={absoluteUrl(alternatePath)}
     />
     <link rel="icon" type="image/svg+xml" href={withBase("favicon.svg")} /><link
       rel="icon"
